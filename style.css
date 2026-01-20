@@ -1,0 +1,263 @@
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0f0f0f;
+    color: #ffffff;
+}
+
+/* ================= HEADER ================= */
+.header {
+    background: #0f0f0f;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 20px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #f1c40f;
+    letter-spacing: 1px;
+}
+
+.nav a {
+    margin-left: 25px;
+    text-decoration: none;
+    color: #ffffff;
+    position: relative;
+}
+
+.nav a::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #f1c40f;
+    transition: 0.3s;
+}
+
+.nav a:hover::after {
+    width: 100%;
+}
+
+/* ================= HERO ================= */
+.hero {
+    height: 85vh;
+    background: url("https://source.unsplash.com/1600x900/?modern living room") center/cover no-repeat;
+    position: relative;
+}
+
+.hero-overlay {
+    background: linear-gradient(
+        rgba(0,0,0,0.75),
+        rgba(0,0,0,0.85)
+    );
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    animation: fadeIn 1.2s ease-in;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    color: #f1c40f;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+    opacity: 0.9;
+}
+
+/* ================= BOTÕES ================= */
+button {
+    border: none;
+    padding: 14px 28px;
+    border-radius: 40px;
+    background: #f1c40f;
+    color: #0f0f0f;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(241,196,15,0.4);
+}
+
+/* ================= SEÇÕES ================= */
+.section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: 2.4rem;
+    color: #f1c40f;
+    margin-bottom: 40px;
+}
+
+/* ================= PRODUTOS ================= */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.product-card {
+    background: #141414;
+    border-radius: 16px;
+    overflow: hidden;
+    padding-bottom: 20px;
+    transition: 0.4s;
+    position: relative;
+}
+
+.product-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent, rgba(241,196,15,0.15), transparent);
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.product-card:hover::before {
+    opacity: 1;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.product-card h3 {
+    padding: 15px 15px 5px;
+}
+
+.product-card p {
+    padding: 0 15px;
+    font-size: 0.95rem;
+    opacity: 0.85;
+}
+
+.product-card strong {
+    padding: 10px 15px;
+    display: block;
+    color: #f1c40f;
+}
+
+.product-card button {
+    margin-left: 15px;
+}
+
+/* ================= SOBRE ================= */
+.light {
+    background: #f5f5f5;
+    color: #0f0f0f;
+}
+
+.light h2 {
+    color: #0f0f0f;
+}
+
+/* ================= CONTATO ================= */
+.phone {
+    font-size: 1.8rem;
+    color: #f1c40f;
+    margin: 15px 0;
+}
+
+/* ================= WHATSAPP FLOAT ================= */
+.whatsapp-float {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #25d366;
+    color: #fff;
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 rgba(37,211,102,0.7);
+    animation: pulse 2s infinite;
+}
+
+/* ================= FOOTER ================= */
+.footer {
+    background: #000;
+    padding: 30px 20px;
+    text-align: center;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* ================= ANIMAÇÕES ================= */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(37,211,102,0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 20px rgba(37,211,102,0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(37,211,102,0);
+    }
+}
+
+/* ================= RESPONSIVO ================= */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2rem;
+    }
+}
