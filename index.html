@@ -1,150 +1,705 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cooperlar | Catálogo de Móveis</title>
-
-    <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cooperlar - Móveis de qualidade para seu lar e escritório. Colchões, mesas e cadeiras premium com condições especiais de pagamento.">
+    <meta name="keywords" content="móveis, colchão, mesa escritório, cadeira ergonômica, cooperlar, móveis de qualidade">
+    <meta name="author" content="Cooperlar">
+    
+    <title>Cooperlar | Móveis Premium com Qualidade e Conforto</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
+    
     <!-- CSS -->
     <link rel="stylesheet" href="style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/96/000000/armchair.png">
 </head>
 <body>
-
-<!-- ================= HEADER ================= -->
-<header class="header">
-    <div class="container header-content">
-        <div class="logo">Cooperlar</div>
-        <nav class="nav">
-            <a href="#inicio">Início</a>
-            <a href="#produtos">Catálogo</a>
-            <a href="#sobre">Sobre</a>
-            <a href="#contato">Contato</a>
-        </nav>
-    </div>
-</header>
-
-<!-- ================= HERO ================= -->
-<section id="inicio" class="hero">
-    <div class="hero-overlay">
-        <h1>Móveis de Qualidade para seu Conforto</h1>
-        <p>Catálogo Online - Consulte Disponibilidade</p>
-        <button onclick="abrirWhatsAppPadrao()">Falar no WhatsApp</button>
-    </div>
-</section>
-
-<!-- ================= PRODUTOS ================= -->
-<section id="produtos" class="section">
-    <h2>Nossos Produtos</h2>
-
-    <div class="products-grid">
-
-        <div class="product-card">
-            <img src="imagens/colchão_ortobom_freedom.webp" alt="">
-            <h3>Colchão Ortobom freedom</h3>
-            <p>R$2.399,99</p>
-            <strong>Preço sob consulta</strong>
-            <button onclick="abrirWhatsAppProduto('Colchão Premium Confort')">
-                Consultar no WhatsApp
+    <!-- ================= HEADER ================= -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <!-- Logo -->
+            <div class="logo-container">
+                <div class="logo">
+                    <span class="logo-icon"><i class="fas fa-couch"></i></span>
+                    <div class="logo-text">
+                        <h1 class="logo-title">Cooperlar</h1>
+                        <p class="logo-subtitle">Móveis Premium</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navegação Principal -->
+            <nav class="nav" role="navigation">
+                <ul class="nav-list">
+                    <li><a href="#inicio" class="nav-link active"><i class="fas fa-home"></i> Início</a></li>
+                    <li><a href="#produtos" class="nav-link"><i class="fas fa-store"></i> Catálogo</a></li>
+                    <li><a href="#vantagens" class="nav-link"><i class="fas fa-star"></i> Vantagens</a></li>
+                    <li><a href="#pagamentos" class="nav-link"><i class="fas fa-credit-card"></i> Pagamento</a></li>
+                    <li><a href="#contato" class="nav-link"><i class="fas fa-phone-alt"></i> Contato</a></li>
+                </ul>
+            </nav>
+            
+            <!-- Botão WhatsApp Header -->
+            <div class="header-cta">
+                <button class="btn-whatsapp-header" onclick="abrirWhatsAppPadrao()">
+                    <i class="fab fa-whatsapp"></i> Fale Conosco
+                </button>
+            </div>
+            
+            <!-- Menu Mobile -->
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+                <i class="fas fa-bars"></i>
             </button>
         </div>
+    </header>
 
-        <div class="product-card">
-            <img src="imagens/mesa_escritorio.jpg" alt="">
-            <h3>Mesa Escritório Moderna</h3>
-            <p>R$ 699,90</p>
-            <strong>Preço sob consulta</strong>
-            <button onclick="abrirWhatsAppProduto('Mesa Escritório Moderna')">
-                Consultar no WhatsApp
-            </button>
+    <!-- ================= HERO ================= -->
+    <section id="inicio" class="hero">
+        <div class="hero-overlay">
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <div class="hero-badge">10 Anos de Experiência</div>
+                    <h1 class="hero-title">Móveis que Transformam seu <span class="highlight">Espaço</span></h1>
+                    <p class="hero-description">Conforto, estilo e qualidade premium para seu lar e escritório. 
+                    <span class="hero-subtitle">Entrega rápida e condições especiais de pagamento.</span></p>
+                    
+                    <div class="hero-cta">
+                        <button class="btn-primary btn-hero" onclick="scrollToSection('produtos')">
+                            <i class="fas fa-eye"></i> Ver Catálogo
+                        </button>
+                        <button class="btn-secondary btn-hero" onclick="abrirWhatsAppPadrao()">
+                            <i class="fab fa-whatsapp"></i> Falar no WhatsApp
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-text">Clientes Satisfeitos</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">10+</span>
+                        <span class="stat-text">Anos no Mercado</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">3x</span>
+                        <span class="stat-text">Sem Juros</span>
+                    </div>
+                </div>
+            </div>
         </div>
+    </section>
 
-        <div class="product-card">
-            <img src="imagens/hack_sala.webp" alt="">
-            <h3>Hack para sala de estar</h3>
-            <p>R$450,00</p>
-            <strong>Preço sob consulta</strong>
-            <button onclick="abrirWhatsAppProduto('Cadeira Ergonômica Pro')">
-                Consultar no WhatsApp
-            </button>
+    <!-- ================= VANTAGENS ================= -->
+    <section id="vantagens" class="section vantagens">
+        <div class="container">
+            <h2 class="section-title">Por que Escolher a <span class="highlight">Cooperlar</span>?</h2>
+            <p class="section-subtitle">Qualidade comprovada e benefícios exclusivos para você</p>
+            
+            <div class="vantagens-grid">
+                <div class="vantagem-card">
+                    <div class="vantagem-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Garantia Estendida</h3>
+                    <p>Todos nossos produtos possuem garantia de 2 anos contra defeitos de fabricação.</p>
+                </div>
+                
+                <div class="vantagem-card">
+                    <div class="vantagem-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Entrega Rápida</h3>
+                    <p>Entregamos em até 7 dias úteis para a região metropolitana.</p>
+                </div>
+                
+                <div class="vantagem-card">
+                    <div class="vantagem-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h3>Parcele Sem Juros</h3>
+                    <p>Facilidade no pagamento com parcelamento em até 3x sem juros.</p>
+                </div>
+                
+                <div class="vantagem-card">
+                    <div class="vantagem-icon">
+                        <i class="fas fa-couch"></i>
+                    </div>
+                    <h3>Showroom Virtual</h3>
+                    <p>Veja os produtos em ambientes reais com nosso consultor online.</p>
+                </div>
+            </div>
         </div>
+    </section>
 
-    </div>
-</section>
+    <!-- ================= CATÁLOGO ================= -->
+    <section id="produtos" class="section produtos">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Nossos <span class="highlight">Produtos</span></h2>
+                <p class="section-subtitle">Seleção premium de móveis para todos os ambientes</p>
+            </div>
+            
+            <!-- Filtros -->
+            <div class="filtros">
+                <button class="filtro-btn active" data-categoria="todos">Todos</button>
+                <button class="filtro-btn" data-categoria="colchoes">Colchões</button>
+                <button class="filtro-btn" data-categoria="mesas">Mesas</button>
+                <button class="filtro-btn" data-categoria="cadeiras">Cadeiras</button>
+            </div>
+            
+            <!-- Grid de Produtos -->
+            <div class="products-grid" id="productsGrid">
+                <!-- Produto 1 -->
+                <div class="product-card" data-categoria="colchoes">
+                    <div class="product-badge">Mais Vendido</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Colchão Ortobom Freedom Premium" loading="lazy">
+                        <div class="product-overlay">
+                            <button class="btn-quick-view" onclick="abrirWhatsAppProduto('Colchão Ortobom Freedom Premium')">
+                                <i class="fas fa-whatsapp"></i> Consultar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Colchão Ortobom Freedom</h3>
+                        <p class="product-description">Colchão premium com espuma D33 e tecnologia de conforto avançada</p>
+                        
+                        <div class="product-price">
+                            <span class="price-old">R$ 2.899,99</span>
+                            <span class="price-current">R$ 2.399,99</span>
+                            <span class="price-installment">ou 3x de R$ 799,99</span>
+                        </div>
+                        
+                        <div class="product-actions">
+                            <button class="btn-product" onclick="abrirWhatsAppProduto('Colchão Ortobom Freedom Premium')">
+                                <i class="fab fa-whatsapp"></i> Consultar Disponibilidade
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Produto 2 -->
+                <div class="product-card" data-categoria="mesas">
+                    <div class="product-badge">Novidade</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Mesa de Escritório Moderna" loading="lazy">
+                        <div class="product-overlay">
+                            <button class="btn-quick-view" onclick="abrirWhatsAppProduto('Mesa de Escritório Moderna')">
+                                <i class="fas fa-whatsapp"></i> Consultar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Mesa de Escritório Moderna</h3>
+                        <p class="product-description">Mesa executiva em MDF com acabamento premium e pés em aço</p>
+                        
+                        <div class="product-price">
+                            <span class="price-current">R$ 699,90</span>
+                            <span class="price-installment">ou 3x de R$ 233,30</span>
+                        </div>
+                        
+                        <div class="product-actions">
+                            <button class="btn-product" onclick="abrirWhatsAppProduto('Mesa de Escritório Moderna')">
+                                <i class="fab fa-whatsapp"></i> Consultar Cores
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Produto 3 -->
+                <div class="product-card" data-categoria="cadeiras">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Cadeira Ergonômica Executiva" loading="lazy">
+                        <div class="product-overlay">
+                            <button class="btn-quick-view" onclick="abrirWhatsAppProduto('Cadeira Ergonômica Executiva')">
+                                <i class="fas fa-whatsapp"></i> Consultar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Cadeira Ergonômica Executiva</h3>
+                        <p class="product-description">Cadeira giratória com ajuste de altura e apoio lombar</p>
+                        
+                        <div class="product-price">
+                            <span class="price-current">R$ 850,00</span>
+                            <span class="price-installment">ou 3x de R$ 283,33</span>
+                        </div>
+                        
+                        <div class="product-actions">
+                            <button class="btn-product" onclick="abrirWhatsAppProduto('Cadeira Ergonômica Executiva')">
+                                <i class="fab fa-whatsapp"></i> Consultar Disponibilidade
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Produto 4 -->
+                <div class="product-card" data-categoria="colchoes">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Colchão Casal Queen Size" loading="lazy">
+                        <div class="product-overlay">
+                            <button class="btn-quick-view" onclick="abrirWhatsAppProduto('Colchão Casal Queen Size')">
+                                <i class="fas fa-whatsapp"></i> Consultar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Colchão Casal Queen Size</h3>
+                        <p class="product-description">Colchão ortopédico com molas ensacadas e pillow top</p>
+                        
+                        <div class="product-price">
+                            <span class="price-old">R$ 1.899,99</span>
+                            <span class="price-current">R$ 1.599,99</span>
+                            <span class="price-installment">ou 3x de R$ 533,33</span>
+                        </div>
+                        
+                        <div class="product-actions">
+                            <button class="btn-product" onclick="abrirWhatsAppProduto('Colchão Casal Queen Size')">
+                                <i class="fab fa-whatsapp"></i> Consultar Medidas
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CTA Catálogo -->
+            <div class="catalogo-cta">
+                <p>Não encontrou o que procura? Temos mais de 50 modelos disponíveis!</p>
+                <button class="btn-primary" onclick="abrirWhatsAppPadrao()">
+                    <i class="fab fa-whatsapp"></i> Consulte nossos consultores
+                </button>
+            </div>
+        </div>
+    </section>
 
-<!-- ================= SOBRE ================= -->
-<section id="sobre" class="section light">
-    <h2>Sobre</h2>
-    <p>
-        Há 10 anos fornecemos móveis de qualidade para seu lar e escritório,
-        com foco em conforto e durabilidade.
-    </p>
-</section>
+    <!-- ================= FORMAS DE PAGAMENTO ================= -->
+    <section id="pagamentos" class="section pagamentos">
+        <div class="container">
+            <h2 class="section-title">Condições <span class="highlight">Especiais</span></h2>
+            <p class="section-subtitle">Facilitamos sua compra com as melhores condições do mercado</p>
+            
+            <div class="pagamentos-content">
+                <!-- Opções de Pagamento -->
+                <div class="pagamentos-info">
+                    <div class="pagamento-card">
+                        <div class="pagamento-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <h3>À Vista</h3>
+                        <p class="pagamento-desc">10% de desconto no pagamento à vista</p>
+                        <span class="pagamento-tag">Economize</span>
+                    </div>
+                    
+                    <div class="pagamento-card">
+                        <div class="pagamento-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <h3>Parcelado</h3>
+                        <p class="pagamento-desc">Em até 3x sem juros no cartão</p>
+                        <span class="pagamento-tag">Mais Vendido</span>
+                    </div>
+                    
+                    <div class="pagamento-card">
+                        <div class="pagamento-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3>Financiamento</h3>
+                        <p class="pagamento-desc">Condições especiais para empresas</p>
+                        <span class="pagamento-tag">Consulte</span>
+                    </div>
+                </div>
+                
+                <!-- Cartões Aceitos -->
+                <div class="cartoes-container">
+                    <h3 class="cartoes-title">Cartões Aceitos</h3>
+                    <div class="cartoes-grid">
+                        <div class="cartao-item">
+                            <i class="fab fa-cc-visa"></i>
+                            <span>Visa</span>
+                        </div>
+                        <div class="cartao-item">
+                            <i class="fab fa-cc-mastercard"></i>
+                            <span>Mastercard</span>
+                        </div>
+                        <div class="cartao-item">
+                            <i class="fab fa-cc-amex"></i>
+                            <span>American Express</span>
+                        </div>
+                        <div class="cartao-item">
+                            <i class="fab fa-cc-diners-club"></i>
+                            <span>Diners Club</span>
+                        </div>
+                        <div class="cartao-item">
+                            <i class="fab fa-cc-discover"></i>
+                            <span>Discover</span>
+                        </div>
+                        <div class="cartao-item">
+                            <i class="fas fa-barcode"></i>
+                            <span>Boleto</span>
+                        </div>
+                        <div class="cartao-item">
+                            <i class="fas fa-university"></i>
+                            <span>Transferência</span>
+                        </div>
+                        <div class="cartao-item">
+                            <i class="fab fa-pix"></i>
+                            <span>PIX</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<!-- ================= CONTATO ================= -->
-<section id="contato" class="section">
-    <h2>Fale Conosco</h2>
-    <p class="phone">(11) 99999-9999</p>
-    <button onclick="abrirWhatsAppPadrao()">Chamar no WhatsApp</button>
-</section>
+    <!-- ================= CONTATO ================= -->
+    <section id="contato" class="section contato">
+        <div class="container">
+            <div class="contato-grid">
+                <!-- Informações de Contato -->
+                <div class="contato-info">
+                    <h2 class="section-title">Entre em <span class="highlight">Contato</span></h2>
+                    <p class="contato-desc">Estamos prontos para ajudar a encontrar o móvel ideal para você</p>
+                    
+                    <div class="contato-item">
+                        <div class="contato-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="contato-text">
+                            <h3>WhatsApp</h3>
+                            <p class="contato-detail">(11) 99999-9999</p>
+                            <small>Atendimento de segunda a sábado, das 8h às 18h</small>
+                        </div>
+                    </div>
+                    
+                    <div class="contato-item">
+                        <div class="contato-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="contato-text">
+                            <h3>Telefone Fixo</h3>
+                            <p class="contato-detail">(11) 3333-3333</p>
+                            <small>Para orçamentos e dúvidas técnicas</small>
+                        </div>
+                    </div>
+                    
+                    <div class="contato-item">
+                        <div class="contato-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contato-text">
+                            <h3>Horário de Funcionamento</h3>
+                            <p class="contato-detail">Segunda a Sexta: 8h às 18h</p>
+                            <p class="contato-detail">Sábado: 9h às 13h</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- CTA Contato -->
+                <div class="contato-cta">
+                    <div class="cta-box">
+                        <h3>Precisa de Ajuda?</h3>
+                        <p>Nossos consultores estão prontos para:</p>
+                        <ul class="cta-list">
+                            <li><i class="fas fa-check"></i> Tirar dúvidas sobre produtos</li>
+                            <li><i class="fas fa-check"></i> Auxiliar na escolha do móvel ideal</li>
+                            <li><i class="fas fa-check"></i> Informar condições especiais</li>
+                            <li><i class="fas fa-check"></i> Agendar visita ao showroom</li>
+                        </ul>
+                        
+                        <div class="cta-buttons">
+                            <button class="btn-primary btn-lg" onclick="abrirWhatsAppPadrao()">
+                                <i class="fab fa-whatsapp"></i> Chamar no WhatsApp
+                            </button>
+                            <button class="btn-secondary btn-lg" onclick="abrirLigacao()">
+                                <i class="fas fa-phone-alt"></i> Ligar Agora
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<!-- ================= BOTÃO FLUTUANTE ================= -->
-<button class="whatsapp-float" onclick="abrirWhatsAppPadrao()">
-    <i class="fab fa-whatsapp"></i>
-</button>
+    <!-- ================= BOTÃO FLUTUANTE WHATSAPP ================= -->
+    <button class="whatsapp-float" id="whatsappFloat" onclick="abrirWhatsAppPadrao()" aria-label="Abrir WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+        <span class="float-text">Fale Conosco</span>
+    </button>
 
-<!-- ================= PAGAMENTOS ================= -->
-<section class="section pagamentos">
-    <h2>Formas de Pagamento</h2>
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Logo Footer -->
+                <div class="footer-logo">
+                    <div class="logo">
+                        <span class="logo-icon"><i class="fas fa-couch"></i></span>
+                        <div class="logo-text">
+                            <h3 class="logo-title">Cooperlar</h3>
+                            <p class="logo-subtitle">Móveis Premium</p>
+                        </div>
+                    </div>
+                    <p class="footer-desc">Transformando ambientes com móveis de qualidade desde 2014</p>
+                </div>
+                
+                <!-- Links Rápidos -->
+                <div class="footer-links">
+                    <h4 class="footer-title">Links Rápidos</h4>
+                    <ul>
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#produtos">Catálogo</a></li>
+                        <li><a href="#vantagens">Vantagens</a></li>
+                        <li><a href="#pagamentos">Pagamento</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Redes Sociais -->
+                <div class="footer-social">
+                    <h4 class="footer-title">Siga a Cooperlar</h4>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="Pinterest">
+                            <i class="fab fa-pinterest-p"></i>
+                        </a>
+                    </div>
+                    <p class="footer-newsletter">
+                        <i class="fas fa-envelope"></i> Receba nossas ofertas
+                    </p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Cooperlar Móveis Premium. Todos os direitos reservados.</p>
+                <p class="footer-address">Av. das Palmeiras, 1234 - São Paulo, SP | CNPJ: 12.345.678/0001-99</p>
+            </div>
+        </div>
+    </footer>
 
-    <p class="pagamento-texto">
-        Facilitamos sua compra com condições especiais:
-    </p>
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        // Configurações Globais
+        const config = {
+            whatsappNumber: "5511999999999",
+            whatsappMessage: "Olá! Gostaria de informações sobre os produtos da Cooperlar.",
+            phoneNumber: "+5511999999999",
+            defaultImage: "https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+        };
 
-    <ul class="pagamento-lista">
-        <li>✔ À vista</li>
-        <li>✔ Parcelamento em até <strong>3x sem juros</strong></li>
-    </ul>
+        // Elementos DOM
+        const header = document.getElementById('header');
+        const menuToggle = document.getElementById('menuToggle');
+        const nav = document.querySelector('.nav');
+        const whatsappFloat = document.getElementById('whatsappFloat');
+        const productsGrid = document.getElementById('productsGrid');
+        const filtroBtns = document.querySelectorAll('.filtro-btn');
 
-    <!-- 🔽 ÁREA PARA IMAGEM DOS CARTÕES 🔽 -->
-    <!-- Substitua o src pela imagem dos cartões quando tiver -->
-    <div class="cartoes">
-        <img 
-            src="imagens/cartoes.jpg" 
-            alt="Cartões aceitos"
-        >
-    </div>
-</section>
+        // Scroll suave para seções
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Atualizar navegação ativa
+                    updateActiveNav(this);
+                }
+            });
+        });
 
-<!-- ================= FOOTER ================= -->
-<footer class="footer">
-    <p>© 2026 - Conforto & Estilo</p>
-</footer>
+        // Função para rolar até uma seção
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if(section) {
+                window.scrollTo({
+                    top: section.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+        }
 
-<!-- ================= JAVASCRIPT EMBUTIDO ================= -->
-<script>
-    // Número do WhatsApp (DDD + número)
-    const numeroWhatsApp = "5511999999999";
+        // Atualizar navegação ativa durante scroll
+        function updateActiveNav(clickedLink = null) {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            if(clickedLink) {
+                navLinks.forEach(link => link.classList.remove('active'));
+                clickedLink.classList.add('active');
+                return;
+            }
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if(scrollY >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
 
-    // Abre WhatsApp com produto específico
-    function abrirWhatsAppProduto(nomeProduto) {
-        const mensagem = `Olá! Gostaria de informações sobre: ${nomeProduto}`;
-        const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensagem)}`;
-        window.open(url, "_blank");
-    }
+        // Funções WhatsApp
+        function abrirWhatsAppProduto(nomeProduto) {
+            const mensagem = `Olá! Gostaria de informações sobre o produto: ${nomeProduto}`;
+            abrirWhatsApp(mensagem);
+            
+            // Tracking de conversão (simulado)
+            console.log(`Produto consultado: ${nomeProduto}`);
+        }
 
-    // Abre WhatsApp com mensagem padrão
-    function abrirWhatsAppPadrao() {
-        const mensagem = "Olá! Gostaria de informações sobre os produtos da Conforto & Estilo.";
-        const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensagem)}`;
-        window.open(url, "_blank");
-    }
-</script>
+        function abrirWhatsAppPadrao() {
+            abrirWhatsApp(config.whatsappMessage);
+            
+            // Tracking de conversão (simulado)
+            console.log('WhatsApp aberto via botão principal');
+        }
 
+        function abrirWhatsApp(mensagem) {
+            const url = `https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(mensagem)}`;
+            window.open(url, '_blank');
+        }
+
+        // Função para abrir ligação
+        function abrirLigacao() {
+            window.open(`tel:${config.phoneNumber}`, '_self');
+        }
+
+        // Filtro de produtos
+        filtroBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remover active de todos
+                filtroBtns.forEach(b => b.classList.remove('active'));
+                // Adicionar active ao clicado
+                btn.classList.add('active');
+                
+                const categoria = btn.dataset.categoria;
+                filtrarProdutos(categoria);
+            });
+        });
+
+        function filtrarProdutos(categoria) {
+            const produtos = document.querySelectorAll('.product-card');
+            
+            produtos.forEach(produto => {
+                if(categoria === 'todos' || produto.dataset.categoria === categoria) {
+                    produto.style.display = 'block';
+                    setTimeout(() => {
+                        produto.style.opacity = '1';
+                        produto.style.transform = 'translateY(0)';
+                    }, 100);
+                } else {
+                    produto.style.opacity = '0';
+                    produto.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        produto.style.display = 'none';
+                    }, 300);
+                }
+            });
+        }
+
+        // Header scroll effect
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            // Efeito de sombra no header
+            if(currentScroll > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            
+            // Mostrar/ocultar botão WhatsApp em scroll
+            if(currentScroll > 300) {
+                whatsappFloat.classList.add('visible');
+            } else {
+                whatsappFloat.classList.remove('visible');
+            }
+            
+            // Atualizar navegação ativa
+            updateActiveNav();
+            
+            lastScroll = currentScroll;
+        });
+
+        // Menu mobile toggle
+        menuToggle.addEventListener('click', () => {
+            nav.classList.toggle('active');
+            menuToggle.innerHTML = nav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Fechar menu ao clicar em um link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
+                menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Prevenir imagens quebradas
+        document.querySelectorAll('img').forEach(img => {
+            img.addEventListener('error', function() {
+                this.src = config.defaultImage;
+            });
+        });
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            // Adicionar efeito de entrada aos cards
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        entry.target.classList.add('animated');
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.product-card, .vantagem-card, .pagamento-card').forEach(card => {
+                observer.observe(card);
+            });
+            
+            // Inicializar filtro
+            filtrarProdutos('todos');
+        });
+    </script>
 </body>
 </html>
